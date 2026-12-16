@@ -1,6 +1,6 @@
 # Privacy Policy for Care Advantage - Daya utilities for AlayaCare
 
-**Last Updated:** October 8, 2026
+**Last Updated:** December 16, 2026
 
 ## Overview
 
@@ -12,7 +12,7 @@ Care Advantage - Daya utilities for AlayaCare ("the Extension") is built by Daya
 
 The Extension **does not collect any personal information, and sends nothing to Daya Labs or any other party**. Everything it reads or sends stays between your browser and Care Advantage's own AlayaCare site. Specifically:
 
-- **No Personal Data sent to us:** The Extension never sends names, email addresses, or any other personally identifiable information to Daya Labs or any third party. The employee's name and status, read from AlayaCare (below), are used only inside the form
+- **No Personal Data sent to us:** The Extension never sends names, email addresses, or any other personally identifiable information to Daya Labs or any third party. The employee's name and status, and the signed-in user's id and roles, read from AlayaCare (below), are used only inside the Extension
 - **No Health Information:** The Extension does not read patient or health data, and sends none to Daya Labs or any third party
 - **No Browsing History:** We do not track or record your browsing history
 - **No Usage Analytics:** We do not collect analytics or usage statistics
@@ -26,6 +26,8 @@ The Extension operates entirely within your authenticated AlayaCare session:
 1. **Replaces the Terminate action on employee profiles** (the ⋯ menu's Terminate item, and choosing Terminated in the Employee Info status field) with a Daya Labs termination form, on Care Advantage's AlayaCare domains
 2. **Reads the employee's record** from AlayaCare's own Employee API, using only the name and current status, to show who is being terminated and to check whether they are already terminated
 3. **Terminates the employee:** when the user submits the form, the termination reason, the reason's HR code, whether the employee is eligible for rehire, the termination date, the last day worked and any notes entered by the user are sent directly to AlayaCare's own Employee API, on the same AlayaCare site the user is logged into, using the user's existing session. The Extension writes them only to the customer's own AlayaCare system, as the employee's termination note. Care Advantage's HR integration, a separate service operated by Daya Labs for Care Advantage and not part of the Extension, reads them from there
+4. **Makes the employee fields managed in ADP read-only** on employee profiles (First Name, Last Name, Birthday and the SIN/SSN Set / Edit button) for users without the System Administrator role. The Extension does not use, store or send the SIN/SSN
+5. **Reads the signed-in user's id and employee record** from AlayaCare's own APIs, using only the roles, to check whether they are a System Administrator
 
 All network requests go to the AlayaCare domain the user is logged into. The Extension makes no external network calls and uses no external servers.
 
@@ -74,4 +76,4 @@ This Extension:
 
 **Permissions Justification:**
 
-- Content-script matches (no `host_permissions` declared): limited to Care Advantage's AlayaCare tenant domains (careadvantage.alayacare.com, careadvantage.staging.alayacare.com, careadvantage.uat.alayacare.com) and Daya Labs' internal test tenant (dayalabs.uat.alayacare.ca), required to replace the Terminate action on employee profiles with the Daya Labs termination form and call AlayaCare's same-origin Employee API
+- Content-script matches (no `host_permissions` declared): limited to Care Advantage's AlayaCare tenant domains (careadvantage.alayacare.com, careadvantage.staging.alayacare.com, careadvantage.uat.alayacare.com) and Daya Labs' internal test tenant (dayalabs.uat.alayacare.ca), required to replace the Terminate action on employee profiles with the Daya Labs termination form, to make the employee fields managed in ADP read-only for users who are not System Administrators, and to call AlayaCare's own same-origin APIs (the Employee API, and the one that identifies the signed-in user)
